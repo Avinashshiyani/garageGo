@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B631DD26D30241E7A5919213 /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A631DD26D30241E7A5919213 /* Inter-SemiBold.ttf */; };
+		B631DD26D30241E7A5919212 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A631DD26D30241E7A5919212 /* Inter-Medium.ttf */; };
+		B631DD26D30241E7A5919211 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A631DD26D30241E7A5919211 /* Inter-Regular.ttf */; };
+		B631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf */; };
 		0C80B921A6F3F58F76C31292 /* libPods-GarageGo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-GarageGo.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
@@ -15,6 +19,10 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A631DD26D30241E7A5919213 /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-SemiBold.ttf"; path = "../src/assets/fonts/Inter-SemiBold.ttf"; sourceTree = SOURCE_ROOT; };
+		A631DD26D30241E7A5919212 /* Inter-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-Medium.ttf"; path = "../src/assets/fonts/Inter-Medium.ttf"; sourceTree = SOURCE_ROOT; };
+		A631DD26D30241E7A5919211 /* Inter-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-Regular.ttf"; path = "../src/assets/fonts/Inter-Regular.ttf"; sourceTree = SOURCE_ROOT; };
+		A631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "PlusJakartaSans-Bold.ttf"; path = "../src/assets/fonts/PlusJakartaSans-Bold.ttf"; sourceTree = SOURCE_ROOT; };
 		13B07F961A680F5B00A75B9A /* GarageGo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GarageGo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = GarageGo/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = GarageGo/Info.plist; sourceTree = "<group>"; };
@@ -44,6 +52,10 @@
 			isa = PBXGroup;
 			children = (
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
+				A631DD26D30241E7A5919213 /* Inter-SemiBold.ttf */,
+				A631DD26D30241E7A5919212 /* Inter-Medium.ttf */,
+				A631DD26D30241E7A5919211 /* Inter-Regular.ttf */,
+				A631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				761780EE2CA45674006654EF /* SceneDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -162,6 +174,10 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				B631DD26D30241E7A5919213 /* Inter-SemiBold.ttf in Resources */,
+				B631DD26D30241E7A5919212 /* Inter-Medium.ttf in Resources */,
+				B631DD26D30241E7A5919211 /* Inter-Regular.ttf in Resources */,
+				B631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,45 +1,41 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React from 'react';
+import { Animated, Pressable, StatusBar, StyleSheet } from 'react-native';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import {
+  initialWindowMetrics,
   SafeAreaProvider,
-  useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import { useLaunch } from './src/app/useLaunch';
+import RootNavigator from './src/navigation/RootNavigator';
+import Splash from './src/screens/launch/Splash';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+export default function App() {
+  const { phase, opacity, advance } = useLaunch();
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+      <KeyboardProvider>
+        <StatusBar
+          barStyle={phase === 'splash' ? 'light-content' : 'dark-content'}
+        />
+        {phase !== 'splash' && <RootNavigator />}
+        {phase !== 'intro' && (
+          <Animated.View style={[StyleSheet.absoluteFill, { opacity }]}>
+            <Pressable
+              style={styles.launch}
+              accessibilityRole="button"
+              accessibilityLabel="GarageGo. Your car, our care. Continue"
+              disabled={phase !== 'splash'}
+              onPress={advance}>
+              <Splash />
+            </Pressable>
+          </Animated.View>
+        )}
+      </KeyboardProvider>
     </SafeAreaProvider>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  launch: { flex: 1 },
 });
-
-export default App;
