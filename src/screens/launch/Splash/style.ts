@@ -52,23 +52,5 @@ export function styles(insets: EdgeInsets) {
       opacity: 0.75,
       textAlign: 'center',
     },
-    loading: {
-      position: 'absolute',
-      bottom: footerBottom,
-      height: 24,
-      flexDirection: 'row',
-      gap: 8,
-    },
-    dot: {
-      height: 8,
-      width: 8,
-      borderRadius: 4,
-      backgroundColor: colors.surface,
-      opacity: 0.3,
-    },
-    active: {
-      backgroundColor: colors.primary,
-      opacity: 1,
-    },
   });
 }

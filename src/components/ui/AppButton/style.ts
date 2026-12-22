@@ -15,6 +15,21 @@ export const styles = StyleSheet.create({
     gap: 8,
     boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
   },
+  outline: {
+    backgroundColor: 'transparent',
+    borderColor: colors.navy,
+    borderWidth: 2,
+    paddingVertical: 14,
+    paddingHorizontal: 10,
+    boxShadow: [],
+  },
+  compact: {
+    minHeight: 44, paddingVertical: 10, paddingHorizontal: 6,
+    borderRadius: 12, borderWidth: 1, borderColor: colors.primary,
+  },
+  compactOutline: { borderColor: colors.navy },
+  compactLabel: { fontSize: 14 },
+  outlineLabel: { color: colors.navy },
   label: {
     ...typography.button,
     includeFontPadding: false,

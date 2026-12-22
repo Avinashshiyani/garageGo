@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Image, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { garageGoMark } from '../../../assets/vectors/garageGoMark';
 import { colors } from '../../../theme/colors';
 import { styles } from './style';
 
@@ -47,19 +48,9 @@ export default function Splash() {
         bounces={false}
         showsVerticalScrollIndicator={false}>
         <View accessible accessibilityRole="header" style={style.brand}>
-          <Image
-            accessible={false}
-            source={require('../../../assets/images/garagego.png')}
-            fadeDuration={0}
-            style={style.logo}
-          />
+          <View style={style.logo}>{garageGoMark}</View>
           <Text style={style.wordmark}>GarageGo</Text>
           <Text style={style.tagline}>Your car, our care</Text>
-        </View>
-        <View style={style.loading}>
-          <View style={[style.dot, style.active]} />
-          <View style={style.dot} />
-          <View style={style.dot} />
         </View>
       </ScrollView>
     </View>

@@ -11,6 +11,11 @@ export const typography = {
     lineHeight: 34,
     letterSpacing: -0.5,
   },
+  sectionTitle: {
+    fontFamily: 'PlusJakartaSans-Bold',
+    fontSize: 18,
+    lineHeight: 24,
+  },
   body: {
     fontFamily: 'Inter-Regular',
     fontSize: 16,
@@ -23,6 +28,21 @@ export const typography = {
   },
   linkSmall: {
     fontFamily: 'Inter-Medium',
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  captionMedium: {
+    fontFamily: 'Inter-Medium',
+    fontSize: 12,
+    lineHeight: 16,
+  },
+  caption: {
+    fontFamily: 'Inter-Regular',
+    fontSize: 12,
+    lineHeight: 16,
+  },
+  bodySmallBold: {
+    fontFamily: 'Inter-Bold',
     fontSize: 14,
     lineHeight: 20,
   },

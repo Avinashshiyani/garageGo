@@ -10,7 +10,7 @@ import RootNavigator from './src/navigation/RootNavigator';
 import Splash from './src/screens/launch/Splash';
 
 export default function App() {
-  const { phase, opacity, advance } = useLaunch();
+  const { phase, opacity, advance, returning } = useLaunch();
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
@@ -18,8 +18,10 @@ export default function App() {
         <StatusBar
           barStyle={phase === 'splash' ? 'light-content' : 'dark-content'}
         />
-        {phase !== 'splash' && <RootNavigator />}
-        {phase !== 'intro' && (
+        {phase !== 'splash' && returning !== undefined && (
+          <RootNavigator showOnboarding={!returning} />
+        )}
+        {phase !== 'ready' && (
           <Animated.View style={[StyleSheet.absoluteFill, { opacity }]}>
             <Pressable
               style={styles.launch}

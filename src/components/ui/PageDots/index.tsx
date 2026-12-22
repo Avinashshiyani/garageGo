@@ -10,42 +10,64 @@ type Props = {
 
 export default function PageDots({ count, current, onJump }: Props) {
   const pages = Array.from({ length: count }, (_, index) => index + 1);
+  const value = {
+    min: 1,
+    max: count,
+    now: current,
+    text: `Page ${current} of ${count}`,
+  };
+  const dots = (
+    <View pointerEvents="none" style={styles.row}>
+      {pages.map(page => (
+        <View
+          key={page}
+          style={[styles.dot, page === current && styles.selected]}
+        />
+      ))}
+    </View>
+  );
+
+  if (!onJump) {
+    return (
+      <View
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel="Onboarding"
+        accessibilityValue={value}>
+        {dots}
+      </View>
+    );
+  }
+
+  // Split each gap at its midpoint, accounting for the wider current dot.
+  function pageAt(x: number) {
+    let edge = 0;
+    for (const page of pages) {
+      edge += page === current ? styles.selected.width : styles.dot.width;
+      if (x <= edge + styles.row.gap / 2) {
+        return page;
+      }
+      edge += styles.row.gap;
+    }
+    return count;
+  }
 
   return (
-    <View
-      style={styles.row}
-      accessible={!onJump}
-      accessibilityRole={onJump ? undefined : 'progressbar'}
-      accessibilityLabel={onJump ? undefined : 'Onboarding'}
-      accessibilityValue={
-        onJump
-          ? undefined
-          : {
-              min: 1,
-              max: count,
-              now: current,
-              text: `Page ${current} of ${count}`,
-            }
-      }>
-      {pages.map(page => {
-        const selected = page === current;
-        const dot = <View style={[styles.dot, selected && styles.selected]} />;
-
-        return onJump ? (
-          <Pressable
-            key={page}
-            style={styles.target}
-            accessibilityRole="button"
-            accessibilityLabel={`Page ${page} of ${count}`}
-            accessibilityState={{ selected, disabled: selected }}
-            disabled={selected}
-            onPress={() => onJump(page)}>
-            {dot}
-          </Pressable>
-        ) : (
-          <React.Fragment key={page}>{dot}</React.Fragment>
-        );
-      })}
-    </View>
+    <Pressable
+      style={styles.target}
+      accessibilityRole="adjustable"
+      accessibilityLabel="Onboarding"
+      accessibilityValue={value}
+      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+      onAccessibilityAction={({ nativeEvent }) => {
+        if (nativeEvent.actionName === 'increment' && current < count) {
+          onJump(current + 1);
+        } else if (nativeEvent.actionName === 'decrement' && current > 1) {
+          onJump(current - 1);
+        }
+      }}
+      onPress={({ nativeEvent }) => onJump(pageAt(nativeEvent.locationX))}>
+      {dots}
+    </Pressable>
   );
 }

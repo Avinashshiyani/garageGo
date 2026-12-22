@@ -3,6 +3,7 @@ import { Image, Text, View } from 'react-native';
 import OnboardingLayout from '../../../components/layout/OnboardingLayout';
 import AppButton from '../../../components/ui/AppButton';
 import PageDots from '../../../components/ui/PageDots';
+import { useOnboardingNavigation } from '../../../features/onboarding/hooks/useOnboardingNavigation';
 import { styles } from './style';
 
 const illustrations = [
@@ -11,9 +12,12 @@ const illustrations = [
 ];
 
 export default function Onboarding2() {
+  const { goNext, onJump, openLogin } = useOnboardingNavigation(2);
+
   return (
     <OnboardingLayout
-      skip={{ disabled: true }}
+      onSwipeNext={goNext}
+      skip={{ onPress: openLogin }}
       title={'Pick-up & Drop or\nVisit, your choice'}
       body="We collect your car from home, or you drop it at the garage."
       artwork={
@@ -40,10 +44,10 @@ export default function Onboarding2() {
         </View>
       }
       footer={
-        <View style={styles.footer}>
-          <PageDots count={3} current={2} />
-          <AppButton label="Next" disabled />
-        </View>
+        <>
+          <PageDots count={3} current={2} onJump={onJump} />
+          <AppButton label="Next" onPress={goNext} />
+        </>
       }
     />
   );

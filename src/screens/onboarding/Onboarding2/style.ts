@@ -52,7 +52,4 @@ export const styles = StyleSheet.create({
     includeFontPadding: false,
     color: colors.surface,
   },
-  footer: {
-    gap: 16,
-  },
 });

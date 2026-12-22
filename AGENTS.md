@@ -6,6 +6,8 @@ These instructions apply throughout this repository. Build the iOS and Android a
 
 - Convert one approved Figma screen per reply. Never implement multiple screens in one reply. After delivering the current screen, stop and ask the owner for the next Figma frame or link. A frame name in the supplied local file is sufficient.
 - Complete the main screens first. Defer small pop-ups, sheets and modals from the prototype until the owner requests the overlay pass. Report unavailable destinations and leave those actions disabled until their screens exist.
+- Keep main tab headers fixed above their scrolling content, including Home, Explore, Bookings and Profile.
+- Use only SVG for interface icons. Do not use raster icons or text glyphs as icons. Prefer named imports from `lucide-react-native`. Use original Figma vector paths with `react-native-svg` for brand marks and custom vectors. Keep raster assets for photos and complex artwork where appropriate.
 - Reuse project components and theme tokens. Only propose a new component when there is a concrete reuse case. Keep one-off artwork and layout inside the owning screen. Apply the component approval process below and keep the existing folder conventions.
 - While the owner is working separately, limit work to file edits and read-only inspection. Do not run builds, npm commands, Metro, emulators, tests, lint or project checks unless the owner explicitly requests them. This overrides the execution steps below. Report which checks were deferred.
 
@@ -14,7 +16,7 @@ These instructions apply throughout this repository. Build the iOS and Android a
 1. Inspect the target frame, its connected prototype states, existing screens, theme, shared components, navigation types, package manager and related API operations. Check the latest approved design before inferring layout from a screenshot. If you cannot access it, state what you could verify.
 2. Show a short component plan before implementing a screen. List what you will reuse, what you propose to create or extend, the props or variants required, and which screens would use it.
 3. **Always ask the owner before creating a new UI component, including a feature-only component, or changing an approved component’s public API.** Ask once for the whole proposed batch and wait for the decision on those items. The owner can approve a list in advance. Already approved components may be reused as designed without asking again. Explicit direction to build a named component counts as approval for that component. Record decisions in `docs/components.md` when the project uses that register.
-4. If all components already exist, ask whether the owner wants any additional component for the screen and proceed with the approved set. While a new component is awaiting approval, continue independent work on route types, data mapping and tests. Never avoid the approval step by pasting duplicate widgets into screens.
+4. Reuse existing components such as buttons and headers without asking for approval or asking whether the owner wants extra components. While a new component is awaiting approval, continue independent work on route types, data mapping and tests. Never avoid the approval step by pasting duplicate widgets into screens.
 5. Example question for the owner — “For Onboarding3 I can reuse AppButton and PageDots. May I create OnboardingLayout for all three onboarding screens with artwork, title, description and an action slot? Is there an existing component you want me to use?”
 
 ## Mandatory folder convention

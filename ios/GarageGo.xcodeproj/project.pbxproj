@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		B631DD26D30241E7A5919213 /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A631DD26D30241E7A5919213 /* Inter-SemiBold.ttf */; };
+		B631DD26D30241E7A5919214 /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A631DD26D30241E7A5919214 /* Inter-Bold.ttf */; };
 		B631DD26D30241E7A5919212 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A631DD26D30241E7A5919212 /* Inter-Medium.ttf */; };
 		B631DD26D30241E7A5919211 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A631DD26D30241E7A5919211 /* Inter-Regular.ttf */; };
 		B631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf */; };
@@ -20,6 +21,7 @@
 
 /* Begin PBXFileReference section */
 		A631DD26D30241E7A5919213 /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-SemiBold.ttf"; path = "../src/assets/fonts/Inter-SemiBold.ttf"; sourceTree = SOURCE_ROOT; };
+		A631DD26D30241E7A5919214 /* Inter-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-Bold.ttf"; path = "../src/assets/fonts/Inter-Bold.ttf"; sourceTree = SOURCE_ROOT; };
 		A631DD26D30241E7A5919212 /* Inter-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-Medium.ttf"; path = "../src/assets/fonts/Inter-Medium.ttf"; sourceTree = SOURCE_ROOT; };
 		A631DD26D30241E7A5919211 /* Inter-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-Regular.ttf"; path = "../src/assets/fonts/Inter-Regular.ttf"; sourceTree = SOURCE_ROOT; };
 		A631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "PlusJakartaSans-Bold.ttf"; path = "../src/assets/fonts/PlusJakartaSans-Bold.ttf"; sourceTree = SOURCE_ROOT; };
@@ -53,6 +55,7 @@
 			children = (
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				A631DD26D30241E7A5919213 /* Inter-SemiBold.ttf */,
+				A631DD26D30241E7A5919214 /* Inter-Bold.ttf */,
 				A631DD26D30241E7A5919212 /* Inter-Medium.ttf */,
 				A631DD26D30241E7A5919211 /* Inter-Regular.ttf */,
 				A631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf */,
@@ -175,6 +178,7 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				B631DD26D30241E7A5919213 /* Inter-SemiBold.ttf in Resources */,
+				B631DD26D30241E7A5919214 /* Inter-Bold.ttf in Resources */,
 				B631DD26D30241E7A5919212 /* Inter-Medium.ttf in Resources */,
 				B631DD26D30241E7A5919211 /* Inter-Regular.ttf in Resources */,
 				B631DD26D30241E7A5919210 /* PlusJakartaSans-Bold.ttf in Resources */,

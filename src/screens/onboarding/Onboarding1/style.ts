@@ -12,8 +12,5 @@ export function styles(height: number) {
       width: '100%',
       height: '100%',
     },
-    footer: {
-      gap: 16,
-    },
   });
 }

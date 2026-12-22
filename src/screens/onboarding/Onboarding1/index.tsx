@@ -1,30 +1,23 @@
-import React, { useCallback, useMemo } from 'react';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import React, { useMemo } from 'react';
 import { Image, useWindowDimensions, View } from 'react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import OnboardingLayout from '../../../components/layout/OnboardingLayout';
 import AppButton from '../../../components/ui/AppButton';
 import PageDots from '../../../components/ui/PageDots';
-import type { RootStackParamList } from '../../../navigation/types';
+import { useOnboardingNavigation } from '../../../features/onboarding/hooks/useOnboardingNavigation';
 import { colors } from '../../../theme/colors';
 import { styles } from './style';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Onboarding1'>;
-
-export default function Onboarding1({ navigation }: Props) {
+export default function Onboarding1() {
   const { height } = useWindowDimensions();
   const style = useMemo(() => styles(height), [height]);
 
-  const goNext = useCallback(() => {
-    if (navigation.isFocused()) {
-      navigation.navigate('Onboarding2');
-    }
-  }, [navigation]);
+  const { goNext, onJump, openLogin } = useOnboardingNavigation(1);
 
   return (
     <OnboardingLayout
       onSwipeNext={goNext}
-      skip={{ disabled: true }}
+      skip={{ onPress: openLogin }}
       title={'Find trusted\ngarages near you'}
       body={'Compare ratings, prices and distance\nin seconds.'}
       artwork={
@@ -61,10 +54,10 @@ export default function Onboarding1({ navigation }: Props) {
         </View>
       }
       footer={
-        <View style={style.footer}>
-          <PageDots count={3} current={1} />
+        <>
+          <PageDots count={3} current={1} onJump={onJump} />
           <AppButton label="Next" onPress={goNext} />
-        </View>
+        </>
       }
     />
   );

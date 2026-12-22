@@ -48,7 +48,6 @@ export function styles(insets: EdgeInsets) {
       includeFontPadding: false,
       color: colors.secondaryText,
       marginTop: 8,
-      marginBottom: 24,
     },
   });
 }
